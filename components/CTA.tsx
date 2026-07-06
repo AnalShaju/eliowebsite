@@ -16,6 +16,7 @@ import {
   cn,
   contentShellClass,
   displayClass,
+  pageXClass,
   TELEGRAM_URL,
 } from "@/lib/utils";
 
@@ -36,18 +37,12 @@ const GRAIN_TEXTURE =
   'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")';
 
 const sectionClass = cn(
-  "relative flex min-h-[92svh] items-center justify-center overflow-hidden bg-[var(--bg)] px-5 py-[clamp(4rem,10vw,6rem)] text-center",
-  "sm:px-6",
+  "relative flex min-h-0 items-center justify-center overflow-hidden bg-[var(--bg)] py-[clamp(4rem,12vh,7rem)] text-center",
+  pageXClass,
 );
 
 const glowWrapClass = cn(
-  "pointer-events-none absolute top-[52%] left-1/2 z-0 h-80 w-[min(88vw,40rem)] -translate-x-1/2 -translate-y-1/2 will-change-transform",
-  "motion-reduce:will-change-auto",
-);
-
-const spotlightClass = cn(
-  "pointer-events-none absolute top-0 left-0 z-0 -mt-56 -ml-56 size-[28rem] opacity-0 blur-[32px] will-change-[transform,opacity]",
-  "bg-[radial-gradient(circle_at_center,rgba(79,125,243,0.14)_0%,rgba(79,125,243,0.04)_40%,transparent_68%)]",
+  "pointer-events-none absolute top-[52%] left-1/2 z-0 h-[min(20rem,50vw)] w-[min(92vw,40rem)] -translate-x-1/2 -translate-y-1/2 will-change-transform",
   "motion-reduce:will-change-auto",
 );
 
@@ -58,7 +53,7 @@ const particleClass = cn(
 
 const headingClass = cn(
   displayClass,
-  "max-w-[16ch] text-[clamp(2.5rem,5.5vw,3.75rem)] leading-[1.06]",
+  "max-w-[16ch] text-[clamp(2rem,5vw+1rem,3.75rem)] leading-[1.06]",
   "[&_.char]:inline-block [&_.char]:will-change-[transform,opacity,filter] [&_.char]:motion-reduce:will-change-auto",
 );
 
@@ -69,7 +64,6 @@ export function CTA() {
   const buttonRef = useRef<HTMLDivElement>(null);
   const badgesRef = useRef<HTMLDivElement>(null);
   const glowWrapRef = useRef<HTMLDivElement>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -81,14 +75,12 @@ export function CTA() {
       const button = buttonRef.current;
       const badges = badgesRef.current;
       const glowWrap = glowWrapRef.current;
-      const spotlight = spotlightRef.current;
 
       if (!section) return;
 
       const reducedMotion = prefersReducedMotion();
 
       let split: SplitType | null = null;
-      let cleanupSpotlight: (() => void) | null = null;
       let cancelled = false;
 
       const ctx = gsap.context(() => {
@@ -202,48 +194,10 @@ export function CTA() {
             repeat: -1,
           });
         });
-
-        if (spotlight) {
-          const rect = section.getBoundingClientRect();
-          gsap.set(spotlight, {
-            x: rect.width / 2,
-            y: rect.height / 2,
-            opacity: 0,
-          });
-
-          const xTo = gsap.quickTo(spotlight, "x", {
-            duration: 0.85,
-            ease: "power3.out",
-          });
-          const yTo = gsap.quickTo(spotlight, "y", {
-            duration: 0.85,
-            ease: "power3.out",
-          });
-
-          const onMove = (event: MouseEvent) => {
-            const bounds = section.getBoundingClientRect();
-            xTo(event.clientX - bounds.left);
-            yTo(event.clientY - bounds.top);
-            gsap.to(spotlight, { opacity: 1, duration: 0.4 });
-          };
-
-          const onLeave = () => {
-            gsap.to(spotlight, { opacity: 0, duration: 0.5 });
-          };
-
-          section.addEventListener("mousemove", onMove);
-          section.addEventListener("mouseleave", onLeave);
-
-          cleanupSpotlight = () => {
-            section.removeEventListener("mousemove", onMove);
-            section.removeEventListener("mouseleave", onLeave);
-          };
-        }
       }, section);
 
       return () => {
         cancelled = true;
-        cleanupSpotlight?.();
         split?.revert();
         ctx.revert();
       };
@@ -267,8 +221,6 @@ export function CTA() {
       <div ref={glowWrapRef} className={glowWrapClass} aria-hidden="true">
         <div className="h-full w-full blur-[24px] bg-[radial-gradient(ellipse_at_center,rgba(79,125,243,0.16)_0%,rgba(79,125,243,0.05)_42%,transparent_70%)]" />
       </div>
-
-      <div ref={spotlightRef} className={spotlightClass} aria-hidden="true" />
 
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -295,12 +247,15 @@ export function CTA() {
 
         <p
           ref={subtitleRef}
-          className={cn(bodyClass, "mt-6 max-w-[26rem] text-[0.9375rem] sm:mt-7 sm:text-base")}
+          className={cn(
+            bodyClass,
+            "mt-5 max-w-[min(100%,26rem)] text-[clamp(0.9375rem,1.2vw+0.8rem,1rem)] sm:mt-7",
+          )}
         >
           Your personal AI companion is always one conversation away.
         </p>
 
-        <div ref={buttonRef} className="mt-11 sm:mt-12">
+        <div ref={buttonRef} className="mt-9 w-full max-w-sm sm:mt-12 sm:max-w-none">
           <Button href={TELEGRAM_URL} target="_blank" rel="noreferrer" size="lg" magnetic>
             Try Elio
           </Button>
@@ -308,12 +263,10 @@ export function CTA() {
 
         <div
           ref={badgesRef}
-          className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-3"
+          className="mt-7 flex flex-wrap items-center justify-center gap-2 px-2 sm:mt-9 sm:gap-3 sm:px-0"
         >
           {BADGES.map((label) => (
-            <Badge key={label} variant="pill">
-              {label}
-            </Badge>
+            <Badge key={label}>{label}</Badge>
           ))}
         </div>
       </div>

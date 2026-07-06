@@ -6,19 +6,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import {
   ElioBubble,
-  StatusTag,
-  type TagVariant,
   TypingBubble,
   UserBubble,
 } from "@/components/ChatBubble";
 import { setupAnimations } from "@/lib/animations";
-import { bodyClass, cn, contentShellClass, displayClass } from "@/lib/utils";
+import { bodyClass, cn, contentShellClass, displayClass, pageXClass } from "@/lib/utils";
 
 type Message =
   | { type: "user"; text: string }
   | { type: "typing" }
-  | { type: "elio"; text: string }
-  | { type: "tag"; text: string; variant: TagVariant; pulse?: boolean };
+  | { type: "elio"; text: string };
 
 const MOMENTS: { messages: Message[] }[] = [
   {
@@ -26,7 +23,6 @@ const MOMENTS: { messages: Message[] }[] = [
       { type: "user", text: "I'm preparing for an interview next Tuesday." },
       { type: "typing" },
       { type: "elio", text: "I'll remember that." },
-      { type: "tag", text: "Saved to memory ✓", variant: "memory" },
     ],
   },
   {
@@ -34,19 +30,19 @@ const MOMENTS: { messages: Message[] }[] = [
       { type: "user", text: "Remind me tomorrow at 8." },
       { type: "typing" },
       { type: "elio", text: "Done." },
-      { type: "tag", text: "Reminder scheduled ✓", variant: "reminder" },
     ],
   },
   {
     messages: [
       { type: "user", text: 'Add "Finish portfolio".' },
-      { type: "tag", text: "Todo added ✓", variant: "todo" },
+      { type: "typing" },
+      { type: "elio", text: "Added." },
     ],
   },
   {
     messages: [
       { type: "user", text: "What's the weather tomorrow?" },
-      { type: "tag", text: "Searching…", variant: "search", pulse: true },
+      { type: "typing" },
       { type: "elio", text: "24° and sunny." },
     ],
   },
@@ -65,32 +61,19 @@ const MOMENTS: { messages: Message[] }[] = [
 const MOMENT_COUNT = MOMENTS.length;
 const SOFT_IN = "power1.out";
 const SOFT_OUT = "power1.in";
-const SHIFT_PER_MOMENT = 140;
 
 const storyBeatClass =
-  "story-beat flex flex-col gap-2 will-change-[transform,opacity] sm:gap-2.5";
+  "story-beat absolute inset-0 flex flex-col justify-start gap-2 will-change-[transform,opacity] sm:gap-2.5";
 const storyMsgBase =
   "story-msg flex w-full will-change-[transform,opacity] opacity-100";
 const storyCanvasClass = cn(
-  "relative mt-7 flex min-h-0 flex-1 items-center justify-center overflow-hidden sm:mt-8",
-  "[mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_92%,transparent_100%)]",
-  "[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_92%,transparent_100%)]",
+  "relative flex min-h-0 flex-1 flex-col justify-center overflow-hidden pt-[clamp(1.5rem,6vh,3rem)]",
 );
+const storyStageClass =
+  "relative mx-auto h-[clamp(8.5rem,28vw,10.5rem)] w-full max-w-[min(100%,30rem)] sm:max-w-[32rem]";
 
-function isTransientMessage(
-  msg: Message,
-  messages: Message[],
-  index: number,
-) {
-  if (msg.type === "typing") return true;
-  if (
-    msg.type === "tag" &&
-    msg.variant === "search" &&
-    messages[index + 1]?.type === "elio"
-  ) {
-    return true;
-  }
-  return false;
+function isTransientMessage(msg: Message) {
+  return msg.type === "typing";
 }
 
 function StoryMessage({ message }: { message: Message }) {
@@ -101,23 +84,12 @@ function StoryMessage({ message }: { message: Message }) {
       return <TypingBubble />;
     case "elio":
       return <ElioBubble>{message.text}</ElioBubble>;
-    case "tag":
-      return (
-        <StatusTag
-          text={message.text}
-          variant={message.variant}
-          pulse={message.pulse}
-        />
-      );
   }
 }
 
 function alignFor(message: Message) {
-  if (message.type === "user") return "justify-end pl-6";
-  if (message.type === "elio" || message.type === "typing") {
-    return "justify-start pr-6";
-  }
-  return "justify-center";
+  if (message.type === "user") return "justify-end pl-3 sm:pl-6";
+  return "justify-start pr-3 sm:pr-6";
 }
 
 export function Experience() {
@@ -152,11 +124,10 @@ export function Experience() {
         activeMomentRef.current = -1;
         revealedRef.current.clear();
         startedRef.current = false;
-        gsap.set(thread, { y: 0 });
         gsap.set(header, { opacity: 1 });
         beats.forEach((beat) => {
           gsap.killTweensOf(beat);
-          gsap.set(beat, { opacity: 1, y: 0, display: "block" });
+          gsap.set(beat, { opacity: 0, y: 0, display: "none" });
           gsap.utils.toArray<HTMLElement>(".story-msg", beat).forEach(hideMsg);
         });
       };
@@ -175,7 +146,7 @@ export function Experience() {
         items.forEach((item, i) => {
           gsap.killTweensOf(item);
           const msg = messages[i];
-          if (isTransientMessage(msg, messages, i)) {
+          if (isTransientMessage(msg)) {
             hideMsg(item);
           } else {
             gsap.set(item, {
@@ -225,7 +196,6 @@ export function Experience() {
 
         items.forEach((item, i) => {
           const msg = messages[i];
-          const next = messages[i + 1];
           const isFirstBubble = momentIndex === 0 && i === 0;
 
           tl.call(() => {
@@ -241,39 +211,12 @@ export function Experience() {
             return;
           }
 
-          if (
-            msg?.type === "tag" &&
-            msg.variant === "search" &&
-            next?.type === "elio"
-          ) {
-            tl.to(item, { opacity: 1, y: 0, duration: 0.42, ease: SOFT_IN });
-            tl.to({}, { duration: 0.65 });
-            tl.to(item, { opacity: 0, y: -4, duration: 0.3, ease: SOFT_OUT });
-            tl.call(() => hideMsg(item));
-            if (i < items.length - 1) tl.to({}, { duration: 0.1 });
-            return;
-          }
-
-          if (msg?.type === "tag" && msg.variant === "memory") {
-            tl.fromTo(
-              item,
-              { opacity: 0, y: 8, scale: 0.98 },
-              { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: SOFT_IN },
-            );
-          } else if (msg?.type === "tag" && msg.variant === "reminder") {
-            tl.fromTo(
-              item,
-              { opacity: 0, x: -6 },
-              { opacity: 1, x: 0, duration: 0.45, ease: SOFT_IN },
-            );
-          } else {
-            tl.to(item, {
-              opacity: 1,
-              y: 0,
-              duration: isFirstBubble ? 0.36 : 0.48,
-              ease: SOFT_IN,
-            });
-          }
+          tl.to(item, {
+            opacity: 1,
+            y: 0,
+            duration: isFirstBubble ? 0.36 : 0.48,
+            ease: SOFT_IN,
+          });
 
           if (i < items.length - 1) {
             tl.to({}, { duration: pauseAfter(msg) });
@@ -289,56 +232,21 @@ export function Experience() {
 
         entranceRef.current?.kill();
 
-        if (prev > index) {
-          for (let m = index + 1; m <= prev; m++) {
-            hideBeat(m);
-          }
-        }
-
-        for (let m = 0; m < index; m++) {
-          showBeatComplete(m);
-        }
-
-        const transitionDur = index === 0 ? 0.45 : 0.65;
-        const jumpedForward = prev >= 0 && index > prev + 1;
-        const scrollingBack = prev > index;
-
         beats.forEach((beat, i) => {
           gsap.killTweensOf(beat);
-
-          if (i < index) {
-            gsap.to(beat, {
-              opacity: 0.42,
-              y: -6 * (index - i),
-              duration: transitionDur,
-              ease: "power1.inOut",
-            });
-          } else if (i === index) {
-            gsap.set(beat, { display: "block" });
-            gsap.to(beat, {
-              opacity: 1,
-              y: 0,
-              duration: transitionDur,
-              ease: "power1.inOut",
-            });
+          if (i === index) {
+            gsap.set(beat, { display: "flex", opacity: 1, y: 0 });
           } else {
             hideBeat(i);
+            gsap.set(beat, { display: "none", opacity: 0, y: 0 });
           }
         });
 
-        gsap.to(header, {
-          opacity: Math.max(0.5, 1 - index * 0.1),
-          duration: transitionDur,
-          ease: "power1.inOut",
-        });
+        gsap.set(header, { opacity: 1 });
 
-        gsap.to(thread, {
-          y: -index * SHIFT_PER_MOMENT,
-          duration: transitionDur + 0.1,
-          ease: "power1.inOut",
-        });
+        const jumpedForward = prev >= 0 && index > prev + 1;
 
-        if (jumpedForward || scrollingBack) {
+        if (jumpedForward) {
           showBeatComplete(index);
         } else {
           playMomentEntrance(index);
@@ -373,7 +281,11 @@ export function Experience() {
         },
       });
 
+      const onResize = () => ScrollTrigger.refresh();
+      window.addEventListener("resize", onResize);
+
       return () => {
+        window.removeEventListener("resize", onResize);
         entranceRef.current?.kill();
         st.kill();
       };
@@ -392,18 +304,30 @@ export function Experience() {
         ref={pinRef}
         className="flex h-svh items-stretch overflow-hidden"
       >
-        <div className={cn(contentShellClass, "flex h-full w-full flex-col pt-[4.5rem] pb-7 sm:pt-20 sm:pb-8")}>
+        <div
+          className={cn(
+            contentShellClass,
+            pageXClass,
+            "flex h-full w-full flex-col justify-start pt-[clamp(3rem,10vw,4.5rem)] pb-6 sm:pb-8",
+          )}
+        >
           <div
             ref={headerRef}
-            className="mx-auto max-w-[34rem] shrink-0 text-center"
+            className="mx-auto w-full max-w-[min(100%,34rem)] shrink-0 text-center"
           >
             <h2
-              className={cn(displayClass, "text-[clamp(1.875rem,3.6vw,2.625rem)] leading-[1.12]")}
+              className={cn(
+                displayClass,
+                "text-[clamp(1.875rem,3.6vw+0.85rem,2.875rem)] leading-[1.12]",
+              )}
             >
               Everything happens in one conversation.
             </h2>
             <p
-              className={cn(bodyClass, "mt-3.5 text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)] sm:mt-4 sm:text-base")}
+              className={cn(
+                bodyClass,
+                "mt-3 text-[clamp(1rem,1.35vw+0.85rem,1.125rem)] leading-[1.7] text-[var(--text-primary)]/75 sm:mt-4",
+              )}
             >
               You simply keep talking — elio remembers, plans, searches, and
               helps without changing apps.
@@ -411,28 +335,24 @@ export function Experience() {
           </div>
 
           <div className={storyCanvasClass}>
-            <div
-              ref={threadRef}
-              className="mx-auto flex w-full max-w-[30rem] flex-col items-stretch will-change-transform sm:max-w-[32rem]"
-            >
+            <div ref={threadRef} className={storyStageClass}>
               {MOMENTS.map((moment, mi) => (
-                <div key={mi} className={storyBeatClass} data-moment={mi}>
+                <div
+                  key={mi}
+                  className={storyBeatClass}
+                  data-moment={mi}
+                  style={{ display: "none" }}
+                >
                   {moment.messages.map((message, ji) => (
                     <div
                       key={ji}
-                      className={`${storyMsgBase} ${alignFor(message)}`}
+                      className={cn(storyMsgBase, alignFor(message))}
                       data-type={message.type}
                       style={{ display: "none" }}
                     >
                       <StoryMessage message={message} />
                     </div>
                   ))}
-                  {mi < MOMENTS.length - 1 && (
-                    <div
-                      className="h-9 shrink-0 sm:h-11"
-                      aria-hidden="true"
-                    />
-                  )}
                 </div>
               ))}
             </div>

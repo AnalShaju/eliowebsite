@@ -2,15 +2,15 @@ import { CTA } from "@/components/CTA";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { Navbar } from "@/components/Navbar";
+import { MemorySection } from "@/components/MemorySection";
 
 export default function Home() {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
         <Experience />
+        <MemorySection />
         <CTA />
       </main>
       <Footer />

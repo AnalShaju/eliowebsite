@@ -45,9 +45,10 @@ const magneticInteractiveClass = cn(
 );
 
 const sizeClasses = {
-  default: "px-8 py-3.5 text-[0.9375rem]",
-  sm: "px-4 py-2 text-[0.8125rem] sm:px-[1.125rem] sm:py-[0.5625rem] sm:text-sm",
-  lg: "px-10 py-4 text-base sm:px-11 sm:py-[1.0625rem] sm:text-[1.0625rem]",
+  default:
+    "min-h-11 px-7 py-3.5 text-[0.9375rem] sm:min-h-0 sm:px-8",
+  sm: "min-h-10 px-4 py-2 text-[0.8125rem] sm:min-h-0 sm:px-[1.125rem] sm:py-[0.5625rem] sm:text-sm",
+  lg: "min-h-12 px-8 py-3.5 text-[0.9375rem] sm:min-h-0 sm:px-10 sm:py-4 sm:text-base md:px-11 md:py-[1.0625rem] md:text-[1.0625rem]",
 } as const;
 
 export function Button({
@@ -132,7 +133,7 @@ export function Button({
   if (!magnetic) return button;
 
   return (
-    <div ref={wrapRef} className="-m-5 inline-flex p-5">
+    <div ref={wrapRef} className="-m-3 inline-flex max-w-full p-3 sm:-m-5 sm:p-5">
       {button}
     </div>
   );

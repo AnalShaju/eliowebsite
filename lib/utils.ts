@@ -4,8 +4,12 @@ export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-export const contentWidthClass =
-  "w-[min(94%,var(--content-max))] max-w-[var(--content-max)]";
+export const pageXClass = "px-4 sm:px-6 lg:px-8";
+
+export const contentWidthClass = cn(
+  "w-[min(92%,var(--content-max))] max-w-[var(--content-max)]",
+  "sm:w-[min(94%,var(--content-max))]",
+);
 
 export const contentShellClass = cn(contentWidthClass, "mx-auto");
 
@@ -23,9 +27,7 @@ const linkBaseClass =
 
 export const linkClass = cn(linkBaseClass, "font-normal");
 
-export const navLinkClass = cn(linkBaseClass, "font-medium");
-
 export const metaBadgeClass = cn(
-  "inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[var(--text-tertiary)]",
+  "inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-[var(--text-tertiary)]",
   "[&>span:not(:last-child)]:after:ml-3 [&>span:not(:last-child)]:after:opacity-50 [&>span:not(:last-child)]:after:content-['·']",
 );

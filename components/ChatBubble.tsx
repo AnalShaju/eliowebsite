@@ -7,7 +7,7 @@ export const ELIO_ROTATION = 1;
 export const TAG_ROTATION = 0.5;
 
 const bubbleBaseClass =
-  "w-fit max-w-[min(100%,24rem)] px-4 py-[11px] text-[0.9375rem] leading-[1.45] shadow-[0_8px_24px_rgba(0,0,0,0.08)]";
+  "w-fit max-w-full px-4 py-[11px] text-[0.9375rem] leading-[1.45] shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:max-w-[min(100%,24rem)]";
 
 const userBubbleClass = cn(
   bubbleBaseClass,
