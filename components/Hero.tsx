@@ -311,12 +311,7 @@ export function Hero() {
           data-hero-enter
           className="mt-5 flex w-full max-w-full flex-col items-center px-2 sm:mt-8 sm:max-w-none sm:px-0"
         >
-          <Button
-            href={TELEGRAM_START_BTN1}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="lg"
-          >
+          <Button href={TELEGRAM_START_BTN1} size="lg">
             Try elio
           </Button>
         </div>

@@ -244,13 +244,7 @@ export function CTA() {
           ref={buttonRef}
           className="mt-9 w-full max-w-sm sm:mt-12 sm:max-w-none"
         >
-          <Button
-            href={TELEGRAM_START_BTN2}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="lg"
-            magnetic
-          >
+          <Button href={TELEGRAM_START_BTN2} size="lg" magnetic>
             Try elio
           </Button>
         </div>
