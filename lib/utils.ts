@@ -1,4 +1,5 @@
-export const TELEGRAM_URL = "https://t.me/";
+export const TELEGRAM_START_BTN1 = "https://t.me/heyeliobot?start=btn1";
+export const TELEGRAM_START_BTN2 = "https://t.me/heyeliobot?start=btn2";
 
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
@@ -13,9 +14,6 @@ export const contentWidthClass = cn(
 
 export const contentShellClass = cn(contentWidthClass, "mx-auto");
 
-export const labelClass =
-  "text-[0.6875rem] font-medium tracking-[0.14em] uppercase text-[var(--text-tertiary)]";
-
 export const bodyClass =
   "font-normal leading-[1.75] text-[var(--text-secondary)]";
 
@@ -26,8 +24,3 @@ const linkBaseClass =
   "text-sm tracking-[-0.01em] text-[var(--text-secondary)] transition-colors duration-[250ms] ease-in-out hover:text-[var(--text-primary)]";
 
 export const linkClass = cn(linkBaseClass, "font-normal");
-
-export const metaBadgeClass = cn(
-  "inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-[var(--text-tertiary)]",
-  "[&>span:not(:last-child)]:after:ml-3 [&>span:not(:last-child)]:after:opacity-50 [&>span:not(:last-child)]:after:content-['·']",
-);

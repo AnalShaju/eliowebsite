@@ -6,17 +6,13 @@
 }
 
 :root {
-  --bg: #f8f7f4;
+  --bg: #DDD3B8;
   --surface: #fdfcfa;
   --text-primary: #18181b;
   --text-secondary: #6b7280;
   --text-tertiary: #9ca3af;
   --accent: #4f7df3;
   --line: rgba(24, 24, 27, 0.08);
-  --memory: #3d6b4f;
-  --memory-soft: rgba(61, 107, 79, 0.1);
-  --reminder: #5a6b4a;
-  --reminder-soft: rgba(90, 107, 74, 0.1);
   --content-max: 75rem;
 }
 
@@ -46,25 +42,50 @@
   background: rgba(79, 125, 243, 0.18);
 }
 
-@keyframes tag-pulse {
+@keyframes typing-bounce {
   0%,
   100% {
-    opacity: 0.72;
+    transform: translateY(0);
+    opacity: 0.35;
   }
   50% {
+    transform: translateY(-5px);
     opacity: 1;
   }
 }
 
-@keyframes typing-bounce {
-  0%,
-  60%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.45;
+@keyframes chat-bubble-enter {
+  from {
+    opacity: 0;
   }
-  30% {
-    transform: translateY(-4px);
+  to {
     opacity: 1;
   }
+}
+
+.chat-bubble-enter {
+  animation: chat-bubble-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: none;
+}
+
+/* Soft top fade for chat viewport — keeps bubbles readable without hard clip */
+.chat-fade-viewport {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 8%,
+    #000 18%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 8%,
+    #000 18%,
+    #000 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }

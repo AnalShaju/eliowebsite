@@ -1,7 +1,12 @@
-import { cn, contentShellClass, linkClass, pageXClass, TELEGRAM_URL } from "@/lib/utils";
+import {
+  cn,
+  contentShellClass,
+  linkClass,
+  pageXClass,
+} from "@/lib/utils";
 
 const footerClass = cn(
-  "relative overflow-hidden bg-[#f3f2ee] py-4 text-[var(--text-primary)]",
+  "relative overflow-hidden bg-[#DDD3B8] py-4 text-[var(--text-primary)]",
   "border-t border-[rgba(24,24,27,0.06)]",
   pageXClass,
 );
@@ -20,12 +25,12 @@ export function Footer() {
         </span>
 
         <a
-          href={TELEGRAM_URL}
+          href="https://x.com/analshaju_"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className={cn(linkClass, "shrink-0")}
         >
-          Telegram →
+          built by @analshaju →
         </a>
       </div>
     </footer>

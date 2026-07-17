@@ -4,7 +4,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import type SplitType from "split-type";
-import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import {
   prefersReducedMotion,
@@ -17,10 +16,8 @@ import {
   contentShellClass,
   displayClass,
   pageXClass,
-  TELEGRAM_URL,
+  TELEGRAM_START_BTN2,
 } from "@/lib/utils";
-
-const BADGES = ["Telegram", "Free", "Early Access"] as const;
 
 const PARTICLES = [
   { left: "8%", top: "22%", size: 5, dx: 18, dy: -24, duration: 9 },
@@ -34,10 +31,10 @@ const PARTICLES = [
 ] as const;
 
 const GRAIN_TEXTURE =
-  'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.85\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")';
+  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 const sectionClass = cn(
-  "relative flex min-h-0 items-center justify-center overflow-hidden bg-[var(--bg)] py-[clamp(4rem,12vh,7rem)] text-center",
+  "relative flex min-h-0 items-center justify-center overflow-hidden bg-[#DDD3B8] py-[clamp(4rem,12vh,7rem)] text-center",
   pageXClass,
 );
 
@@ -53,7 +50,7 @@ const particleClass = cn(
 
 const headingClass = cn(
   displayClass,
-  "max-w-[16ch] text-[clamp(2rem,5vw+1rem,3.75rem)] leading-[1.06]",
+  "max-w-[16ch] text-[clamp(1.625rem,3.5vw+0.75rem,2.75rem)] leading-[1.06]",
   "[&_.char]:inline-block [&_.char]:will-change-[transform,opacity,filter] [&_.char]:motion-reduce:will-change-auto",
 );
 
@@ -62,7 +59,6 @@ export function CTA() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const buttonRef = useRef<HTMLDivElement>(null);
-  const badgesRef = useRef<HTMLDivElement>(null);
   const glowWrapRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -73,7 +69,6 @@ export function CTA() {
       const heading = headingRef.current;
       const subtitle = subtitleRef.current;
       const button = buttonRef.current;
-      const badges = badgesRef.current;
       const glowWrap = glowWrapRef.current;
 
       if (!section) return;
@@ -90,7 +85,6 @@ export function CTA() {
         if (button) {
           gsap.set(button, { opacity: 0, scale: 0.95, filter: "blur(8px)" });
         }
-        if (badges) gsap.set(badges.children, { opacity: 0, y: 16 });
 
         void import("split-type").then(({ default: SplitType }) => {
           if (cancelled || !heading) return;
@@ -146,20 +140,6 @@ export function CTA() {
                 ease: "elastic.out(1, 0.65)",
               },
               "-=0.45",
-            );
-          }
-
-          if (badges) {
-            reveal.to(
-              badges.children,
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
-                stagger: 0.08,
-                ease: "power2.out",
-              },
-              "-=0.35",
             );
           }
 
@@ -240,9 +220,14 @@ export function CTA() {
         ))}
       </div>
 
-      <div className={cn(contentShellClass, "relative z-1 flex w-full flex-col items-center")}>
+      <div
+        className={cn(
+          contentShellClass,
+          "relative z-1 flex w-full flex-col items-center",
+        )}
+      >
         <h2 ref={headingRef} className={headingClass}>
-          Ready to meet Elio?
+          ready to meet elio?
         </h2>
 
         <p
@@ -255,19 +240,19 @@ export function CTA() {
           Your personal AI companion is always one conversation away.
         </p>
 
-        <div ref={buttonRef} className="mt-9 w-full max-w-sm sm:mt-12 sm:max-w-none">
-          <Button href={TELEGRAM_URL} target="_blank" rel="noreferrer" size="lg" magnetic>
-            Try Elio
-          </Button>
-        </div>
-
         <div
-          ref={badgesRef}
-          className="mt-7 flex flex-wrap items-center justify-center gap-2 px-2 sm:mt-9 sm:gap-3 sm:px-0"
+          ref={buttonRef}
+          className="mt-9 w-full max-w-sm sm:mt-12 sm:max-w-none"
         >
-          {BADGES.map((label) => (
-            <Badge key={label}>{label}</Badge>
-          ))}
+          <Button
+            href={TELEGRAM_START_BTN2}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="lg"
+            magnetic
+          >
+            Try elio
+          </Button>
         </div>
       </div>
     </section>

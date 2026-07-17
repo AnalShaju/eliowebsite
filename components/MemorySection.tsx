@@ -1,15 +1,19 @@
-import { bodyClass, cn, contentShellClass, displayClass, pageXClass } from "@/lib/utils";
-
-const sectionClass = cn(
-  "bg-[var(--bg)] py-12 lg:py-20",
+import { MemoryFlow } from "@/components/MemoryFlow";
+import {
+  bodyClass,
+  cn,
+  contentShellClass,
+  displayClass,
   pageXClass,
-);
+} from "@/lib/utils";
+
+const sectionClass = cn("bg-[#DDD3B8] py-12 lg:py-20", pageXClass);
 
 const gridClass =
-  "grid grid-cols-1 items-start gap-6 lg:grid-cols-[45fr_55fr] lg:gap-12";
+  "grid grid-cols-1 items-center gap-10 lg:grid-cols-[45fr_55fr] lg:gap-16";
 
 const eyebrowClass =
-  "text-[0.8125rem] font-semibold uppercase tracking-normal text-[var(--text-secondary)]";
+  "text-[0.8125rem] font-semibold tracking-normal text-[var(--text-secondary)] lowercase";
 
 const headlineClass = cn(
   displayClass,
@@ -27,22 +31,22 @@ export function MemorySection() {
       <div className={contentShellClass}>
         <div className={gridClass}>
           <div className="text-left">
-            <p className={eyebrowClass}>ELIO</p>
-            <h2 className={headlineClass}>An AI that remembers you.</h2>
+            <p className={eyebrowClass}>elio</p>
+            <h2 className={headlineClass}>Your AI companion in Telegram.</h2>
             <p className={copyClass}>
-              Not a task-runner. Not a roleplay companion. A quiet presence that
-              holds context over time — so every conversation builds on the last
-              one instead of starting fresh.
+              Not a task-runner. Not a roleplay companion. elio lives in your
+              Telegram. Chat about anything, think out loud, set reminders, or
+              search the web. The more you talk, the more it gets to know you, so
+              every conversation feels familiar.
             </p>
           </div>
 
-          {/* GSAP animation mount point — leave empty */}
           <div
-            id="memory-animation"
-            className="memory-animation-slot min-h-48 lg:min-h-80"
-            data-gsap-mount="memory-animation"
+            className="flex min-h-48 items-center justify-center lg:min-h-80 lg:justify-end lg:pr-2"
             aria-hidden="true"
-          />
+          >
+            <MemoryFlow />
+          </div>
         </div>
       </div>
     </section>

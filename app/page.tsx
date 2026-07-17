@@ -7,7 +7,7 @@ import { MemorySection } from "@/components/MemorySection";
 export default function Home() {
   return (
     <>
-      <main>
+      <main className="bg-[#DDD3B8]">
         <Hero />
         <Experience />
         <MemorySection />

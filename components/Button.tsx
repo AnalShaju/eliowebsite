@@ -17,36 +17,36 @@ type ButtonProps = {
 
 const buttonCoreClass = cn(
   "relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-sans font-semibold text-white",
-  "border border-white/[0.08] bg-gradient-to-b from-[#2a2a2e] to-[#0d0d0f]",
-  "shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_16px_rgba(0,0,0,0.25),0_0_0_1px_rgba(79,125,243,0.15)]",
-  "transition-[transform,box-shadow] duration-[250ms] ease-in-out",
+  "border-0 bg-gradient-to-b from-[#2a2a2e] to-[#0d0d0f]",
+  "shadow-[0_6px_16px_rgba(0,0,0,0.22)]",
+  "origin-center transition-[transform,box-shadow] duration-300 ease-out",
   "before:pointer-events-none before:absolute before:inset-0 before:content-['']",
-  "before:bg-gradient-to-b before:from-white/25 before:to-transparent before:to-[52%]",
-  "before:transition-[transform,background] before:duration-[250ms] before:ease-in-out",
+  "before:bg-gradient-to-b before:from-white/[0.12] before:to-transparent before:to-[48%]",
+  "before:transition-[transform,background] before:duration-300 before:ease-out",
 );
 
 const defaultInteractiveClass = cn(
-  "hover:-translate-y-0.5",
-  "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_10px_24px_rgba(0,0,0,0.28),0_0_0_1.5px_rgba(79,125,243,0.25)]",
-  "hover:before:-translate-y-px hover:before:from-white/35",
-  "active:translate-y-0",
-  "active:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_16px_rgba(0,0,0,0.25),0_0_0_1px_rgba(79,125,243,0.15)]",
-  "active:before:translate-y-0 active:before:from-white/[0.18]",
+  "hover:-translate-y-0.5 hover:scale-[1.045]",
+  "hover:shadow-[0_10px_24px_rgba(0,0,0,0.28)]",
+  "hover:before:-translate-y-px hover:before:from-white/[0.18]",
+  "active:translate-y-0 active:scale-[0.985]",
+  "active:shadow-[0_4px_12px_rgba(0,0,0,0.22)]",
+  "active:before:translate-y-0 active:before:from-white/[0.08]",
 );
 
 const magneticInteractiveClass = cn(
   "will-change-transform motion-reduce:will-change-auto",
   "hover:-translate-y-0.5",
-  "hover:[box-shadow:inset_0_1px_0_rgba(255,255,255,0.32),0_14px_32px_rgba(0,0,0,0.28),0_0_0_1.5px_rgba(79,125,243,0.35),0_0_40px_rgba(79,125,243,0.18)]",
-  "hover:before:-translate-y-px hover:before:from-white/35",
+  "hover:shadow-[0_14px_32px_rgba(0,0,0,0.28)]",
+  "hover:before:-translate-y-px hover:before:from-white/[0.18]",
   "active:translate-y-0",
-  "active:[box-shadow:inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_rgba(0,0,0,0.24),0_0_0_1px_rgba(79,125,243,0.2)]",
-  "active:before:translate-y-0 active:before:from-white/[0.18]",
+  "active:shadow-[0_8px_20px_rgba(0,0,0,0.24)]",
+  "active:before:translate-y-0 active:before:from-white/[0.08]",
 );
 
 const sizeClasses = {
   default:
-    "min-h-11 px-7 py-3.5 text-[0.9375rem] sm:min-h-0 sm:px-8",
+    "min-h-12 px-8 py-3.5 text-base sm:min-h-0 sm:px-9 sm:py-4",
   sm: "min-h-10 px-4 py-2 text-[0.8125rem] sm:min-h-0 sm:px-[1.125rem] sm:py-[0.5625rem] sm:text-sm",
   lg: "min-h-12 px-8 py-3.5 text-[0.9375rem] sm:min-h-0 sm:px-10 sm:py-4 sm:text-base md:px-11 md:py-[1.0625rem] md:text-[1.0625rem]",
 } as const;

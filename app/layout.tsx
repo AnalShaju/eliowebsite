@@ -14,7 +14,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "elio — Your AI personal companion",
+  title: "elio, your AI personal companion",
   description:
     "A personal AI companion on Telegram. elio chats naturally, remembers what matters, and gently follows through.",
 };

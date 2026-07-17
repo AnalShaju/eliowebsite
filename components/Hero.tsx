@@ -16,42 +16,38 @@ import {
   cn,
   contentShellClass,
   displayClass,
-  metaBadgeClass,
   pageXClass,
-  TELEGRAM_URL,
+  TELEGRAM_START_BTN1,
 } from "@/lib/utils";
 
 const CHAT_START_DELAY = 1.55;
 const ITEM_PAUSE = 0.55;
 
+const heroGlowClass =
+  "pointer-events-none absolute left-1/2 top-[46%] z-0 h-[min(100vh,52rem)] w-[min(140vw,64rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(ellipse_85%_75%_at_50%_50%,rgba(79,125,243,0.09)_0%,rgba(79,125,243,0.06)_32%,rgba(79,125,243,0.025)_52%,transparent_68%)] blur-[140px]";
+
 const SCENES = [
   {
-    user: "I'm preparing for my interview next Tuesday.",
-    elio: "I'll remember that.",
+    user: "interview's next tuesday, kinda nervous",
+    elio: "haha you never actually told me, what's the role",
   },
   {
-    user: "Remind me the day before.",
-    elio: "Got it — reminder set.",
+    user: "what did i tell you about tuesday?",
+    elio: "you mentioned you've got an interview that tuesday and you're feeling nervous about it",
   },
   {
-    user: "What's on my plate this week?",
-    elio: "2 reminders, 3 todos — want the list?",
+    user: "remind me to prep for it sunday evening",
+    elio: "got it, prep for interview sunday, what time works",
   },
 ] as const;
 
-const SCENE_OFFSETS = [
-  { user: "pr-2 sm:pr-6 md:pr-9", elio: "pl-4 sm:pl-9 md:pl-12" },
-  { user: "pr-1 sm:pr-4 md:pr-6", elio: "pl-3 sm:pl-8 md:pl-12" },
-  { user: "pr-1 sm:pr-3 md:pr-5", elio: "pl-2 sm:pl-7 md:pl-10" },
-] as const;
-
-const chatStageClass = cn(
-  "relative mx-auto w-full max-w-[min(100%,27rem)] sm:max-w-[31rem]",
-  "h-[clamp(7.25rem,24vw,7.75rem)] sm:h-[7.75rem]",
-);
+const chatStageClass =
+  "relative mx-auto h-full w-full max-w-[min(100%,22rem)] sm:max-w-[min(100%,31rem)]";
 
 const floatItemClass =
-  "float-item absolute inset-x-0 flex will-change-[transform,opacity]";
+  "float-item absolute inset-x-0 flex px-3 sm:px-5 md:px-6 will-change-[transform,opacity]";
+
+const bubbleWrapClass = "max-w-[78%] sm:max-w-[min(100%,22rem)]";
 
 function HeroChat({ startDelay = 1.55 }: { startDelay?: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,8 +69,12 @@ function HeroChat({ startDelay = 1.55 }: { startDelay?: number }) {
         floatTweensRef.current = [];
       };
 
-      const getRotation = (kind: string | undefined) =>
-        kind === "user" ? USER_ROTATION : ELIO_ROTATION;
+      const getRotation = (kind: string | undefined) => {
+        const narrow =
+          typeof window !== "undefined" && window.innerWidth < 640;
+        if (narrow) return 0;
+        return kind === "user" ? USER_ROTATION : ELIO_ROTATION;
+      };
 
       const startFloat = (element: HTMLElement) => {
         const tween = gsap.to(element, {
@@ -97,7 +97,11 @@ function HeroChat({ startDelay = 1.55 }: { startDelay?: number }) {
 
       gsap.set(scenes, hideScene);
 
-      const loop = gsap.timeline({ paused: true, repeat: -1, delay: startDelay });
+      const loop = gsap.timeline({
+        paused: true,
+        repeat: -1,
+        delay: startDelay,
+      });
 
       scenes.forEach((scene, index) => {
         const items = gsap.utils.toArray<HTMLElement>(".float-item", scene);
@@ -161,45 +165,44 @@ function HeroChat({ startDelay = 1.55 }: { startDelay?: number }) {
   return (
     <div
       ref={containerRef}
-      className="pointer-events-none relative mx-auto w-full"
+      className="pointer-events-none relative mx-auto mt-8 w-full min-w-0 max-w-full overflow-x-clip sm:mt-12 md:mt-14 [&_p]:leading-normal"
     >
       <div
         ref={stageRef}
-        className="relative h-[clamp(8.5rem,28vw,12.25rem)] w-full overflow-hidden"
+        className="relative mx-auto h-[13rem] w-full min-w-0 max-w-full overflow-hidden sm:h-[clamp(10rem,28vw,13rem)]"
       >
-        {SCENES.map((scene, i) => {
-          const offsets = SCENE_OFFSETS[i];
-
-          return (
-            <div
-              key={i}
-              className="float-scene absolute inset-0 flex items-center justify-center"
-              style={{ display: "none" }}
-            >
-              <div className={chatStageClass}>
-                <div
-                  data-kind="user"
-                  className={cn(floatItemClass, "top-0 justify-end", offsets.user)}
-                  style={{ display: "none" }}
-                >
+        {SCENES.map((scene, i) => (
+          <div
+            key={i}
+            className="float-scene absolute inset-0 flex items-center justify-center"
+            style={{ display: "none" }}
+          >
+            <div className={chatStageClass}>
+              <div
+                data-kind="user"
+                className={cn(floatItemClass, "top-0 justify-end")}
+                style={{ display: "none" }}
+              >
+                <div className={bubbleWrapClass}>
                   <UserBubble>{scene.user}</UserBubble>
                 </div>
+              </div>
 
-                <div
-                  data-kind="elio"
-                  className={cn(
-                    floatItemClass,
-                    "top-[clamp(2.85rem,9vw,3.35rem)] justify-start sm:top-[3.35rem] md:top-[3.5rem]",
-                    offsets.elio,
-                  )}
-                  style={{ display: "none" }}
-                >
+              <div
+                data-kind="elio"
+                className={cn(
+                  floatItemClass,
+                  "top-[5.75rem] justify-start sm:top-[3.85rem]",
+                )}
+                style={{ display: "none" }}
+              >
+                <div className={bubbleWrapClass}>
                   <ElioBubble>{scene.elio}</ElioBubble>
                 </div>
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -241,13 +244,15 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-svh flex-col overflow-hidden"
+      className="relative isolate flex min-h-0 flex-col overflow-x-clip bg-[#DDD3B8] md:min-h-svh"
     >
+      <div className={heroGlowClass} aria-hidden="true" />
+
       <div
         className={cn(
           contentShellClass,
           pageXClass,
-          "flex justify-center pt-[clamp(1.25rem,3.5vw,2.75rem)]",
+          "relative z-10 flex justify-center pt-[clamp(1rem,3vw,2.75rem)]",
         )}
       >
         <BrandBadge />
@@ -257,22 +262,35 @@ export function Hero() {
         className={cn(
           contentShellClass,
           pageXClass,
-          "flex flex-1 flex-col items-center justify-center pt-[clamp(1.75rem,5vw,4rem)] text-center",
+          "relative z-10 flex w-full flex-1 flex-col items-center justify-center",
+          "pt-[clamp(1.5rem,4.5vw,4rem)] pb-2 text-center",
         )}
       >
+        <p
+          data-hero-enter
+          className={cn(
+            "mb-3 inline-flex max-w-full items-center rounded-full px-3 py-1 sm:mb-4",
+            "bg-[rgba(24,24,27,0.06)] text-xs font-medium tracking-[-0.01em]",
+            "text-[var(--text-secondary)]",
+          )}
+        >
+          Beta, live on Telegram
+        </p>
+
         <h1
           ref={headlineRef}
           className={cn(
             displayClass,
-            "w-full max-w-6xl text-[clamp(2rem,5vw+1.25rem,4.75rem)]",
+            "mx-auto w-full max-w-full text-balance text-center",
+            "sm:max-w-[min(90vw,38rem)]",
+            "lg:max-w-[min(90vw,42rem)]",
+            "text-[clamp(2.375rem,8vw+0.85rem,4.25rem)] leading-[1.08]",
           )}
         >
-          <span className="block overflow-hidden">
-            <span className="hero-word inline-block">Your AI</span>
-          </span>
-          <span className="block overflow-hidden">
+          <span className="inline-block max-w-full overflow-hidden">
+            <span className="hero-word inline-block">your personal</span>{" "}
             <span className="hero-word inline-block text-[var(--text-secondary)]">
-              personal companion
+              ai companion
             </span>
           </span>
         </h1>
@@ -281,29 +299,38 @@ export function Hero() {
           data-hero-enter
           className={cn(
             bodyClass,
-            "mx-auto mt-4 max-w-[min(100%,42rem)] text-[clamp(0.9375rem,1.5vw+0.8rem,1.0625rem)] leading-relaxed sm:mt-6",
+            "mx-auto mt-4 w-full max-w-[min(100%,36rem)] px-1",
+            "text-[clamp(0.9375rem,1.5vw+0.8rem,1.0625rem)] leading-relaxed sm:mt-7 sm:px-0",
           )}
         >
-          elio is a quiet companion on Telegram — someone to talk to, who
-          holds onto what matters and gently follows through.
+          elio lives in your Telegram. Just talk naturally. Set reminders, search
+          the web, and pick up every conversation right where you left off.
         </p>
 
-        <div data-hero-enter className="mt-5 flex w-full max-w-sm flex-col items-center sm:mt-8 sm:max-w-none">
-          <Button href={TELEGRAM_URL} target="_blank" rel="noreferrer">
+        <div
+          data-hero-enter
+          className="mt-5 flex w-full max-w-full flex-col items-center px-2 sm:mt-8 sm:max-w-none sm:px-0"
+        >
+          <Button
+            href={TELEGRAM_START_BTN1}
+            target="_blank"
+            rel="noopener noreferrer"
+            size="lg"
+          >
             Try elio
           </Button>
-
-          <p className={cn(metaBadgeClass, "mt-4 justify-center")}>
-            <span>Early Access</span>
-            <span>Telegram</span>
-            <span>Free</span>
-          </p>
         </div>
       </div>
 
-      <div className="w-full shrink-0 pb-5 sm:pb-8">
-        <div className={cn(contentShellClass, pageXClass, "flex justify-center")}>
-          <div className="w-full max-w-[min(100%,50rem)] lg:max-w-[54rem]">
+      <div className="relative z-10 w-full min-w-0 shrink-0 overflow-x-clip pb-6 sm:pb-8">
+        <div
+          className={cn(
+            contentShellClass,
+            pageXClass,
+            "flex w-full min-w-0 justify-center",
+          )}
+        >
+          <div className="w-full min-w-0 max-w-[min(100%,36rem)] sm:max-w-[min(100%,50rem)] lg:max-w-[54rem]">
             <HeroChat startDelay={CHAT_START_DELAY} />
           </div>
         </div>
