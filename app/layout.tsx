@@ -15,9 +15,35 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "elio, your AI personal companion",
+  metadataBase: new URL("https://heyelio.xyz"),
+  title: "elio – Your Personal AI Companion on Telegram",
   description:
-    "A personal AI companion on Telegram. elio chats naturally, remembers what matters, and gently follows through.",
+    "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
+  alternates: {
+    canonical: "https://heyelio.xyz/",
+  },
+  openGraph: {
+    title: "elio – Your Personal AI Companion",
+    description:
+      "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
+    url: "https://heyelio.xyz",
+    siteName: "elio",
+    type: "website",
+    images: [
+      {
+        url: "https://heyelio.xyz/og.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "elio – Your Personal AI Companion",
+    description:
+      "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
+    images: ["https://heyelio.xyz/og.png"],
+  },
 };
 
 export default function RootLayout({
