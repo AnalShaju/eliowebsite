@@ -24,16 +24,13 @@ const TYPING_FADE_MS = 220;
 const USER_EXCHANGE_PAUSE_MS = 850;
 const POST_MESSAGE_PAUSE_MS = 450;
 const LOOP_PAUSE_MS = 2800;
-const STACK_SHIFT = 0.48;
-const STACK_EASE = "power2.out";
 
+/** Fixed shell — height never changes, so the CTA below never jumps */
 const chatShellClass = cn(
-  "relative mt-8 box-border w-full max-w-[min(100%,27rem)] overflow-hidden",
+  "relative mt-8 box-border w-full max-w-[min(100%,27rem)] shrink-0 overflow-hidden",
   "rounded-[2rem] border-2 border-black bg-white text-left sm:mt-10 sm:rounded-[40px] sm:max-w-[31rem]",
-  "h-[clamp(18rem,58vw,22.5rem)]",
+  "h-[20rem] sm:h-[22rem]",
 );
-
-const chatViewportClass = "relative h-full min-h-0 overflow-hidden";
 
 type ChatItem = {
   id: string;
@@ -69,11 +66,10 @@ function wait(ms: number, signal: { cancelled: boolean }) {
 export function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const stackRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
   const hasStartedRef = useRef(false);
   const messageCountRef = useRef(0);
   const settledIdsRef = useRef(new Set<string>());
-  const stackYRef = useRef(0);
   const cancelRef = useRef({ cancelled: false });
   const [messages, setMessages] = useState<ChatItem[]>([]);
   const [pendingEnterIds, setPendingEnterIds] = useState<Set<string>>(
@@ -82,45 +78,35 @@ export function Experience() {
   const [showTyping, setShowTyping] = useState(false);
   const [stackVisible, setStackVisible] = useState(true);
 
-  const syncStackPosition = (animate: boolean) => {
+  const scrollToBottom = () => {
     const viewport = viewportRef.current;
-    const stack = stackRef.current;
-    if (!viewport || !stack) return;
+    if (!viewport) return;
 
-    const overflow = Math.max(0, stack.scrollHeight - viewport.clientHeight);
-    const nextY = -overflow;
-
-    if (Math.abs(nextY - stackYRef.current) < 0.5) return;
-    stackYRef.current = nextY;
-
-    // Only translateY — never rotate
-    if (!animate || prefersReducedMotion()) {
-      gsap.set(stack, { y: nextY, rotation: 0, force3D: true });
+    const top = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+    if (prefersReducedMotion()) {
+      viewport.scrollTop = top;
       return;
     }
 
-    gsap.to(stack, {
-      y: nextY,
-      rotation: 0,
-      duration: STACK_SHIFT,
-      ease: STACK_EASE,
-      overwrite: "auto",
-      force3D: true,
+    gsap.to(viewport, {
+      scrollTop: top,
+      duration: 0.32,
+      ease: "power2.out",
+      overwrite: true,
     });
   };
 
   const resetConversation = () => {
     messageCountRef.current = 0;
     settledIdsRef.current = new Set();
-    stackYRef.current = 0;
     setMessages([]);
     setPendingEnterIds(new Set());
     setShowTyping(false);
 
-    const stack = stackRef.current;
-    if (stack) {
-      gsap.killTweensOf(stack);
-      gsap.set(stack, { y: 0, rotation: 0, clearProps: "transform" });
+    const viewport = viewportRef.current;
+    if (viewport) {
+      gsap.killTweensOf(viewport);
+      viewport.scrollTop = 0;
     }
   };
 
@@ -153,9 +139,9 @@ export function Experience() {
   };
 
   useLayoutEffect(() => {
-    const frame = requestAnimationFrame(() => syncStackPosition(true));
+    const frame = requestAnimationFrame(() => scrollToBottom());
     return () => cancelAnimationFrame(frame);
-  }, [messages.length]);
+  }, [messages.length, showTyping]);
 
   useGSAP(
     () => {
@@ -169,7 +155,7 @@ export function Experience() {
         messageCountRef.current = finalChatItems().length;
         setMessages(finalChatItems());
         setShowTyping(false);
-        requestAnimationFrame(() => syncStackPosition(false));
+        requestAnimationFrame(() => scrollToBottom());
         return;
       }
 
@@ -231,7 +217,6 @@ export function Experience() {
           await wait(LOOP_PAUSE_MS, signal);
           if (signal.cancelled) return;
 
-          // Soft fade before restart
           setStackVisible(false);
           await wait(350, signal);
           if (signal.cancelled) return;
@@ -264,7 +249,7 @@ export function Experience() {
       return () => {
         signal.cancelled = true;
         observer.disconnect();
-        if (stackRef.current) gsap.killTweensOf(stackRef.current);
+        if (viewportRef.current) gsap.killTweensOf(viewportRef.current);
       };
     },
     { scope: sectionRef },
@@ -300,67 +285,68 @@ export function Experience() {
           </p>
 
           <div className={chatShellClass} aria-label="Chat conversation demo">
-            <div className={chatViewportClass}>
+            <div
+              ref={viewportRef}
+              className={cn(
+                "chat-fade-viewport absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain",
+                "text-left [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                "transition-opacity duration-300 ease-out",
+                stackVisible ? "opacity-100" : "opacity-0",
+              )}
+            >
               <div
-                ref={viewportRef}
-                className="chat-fade-viewport relative h-full w-full overflow-hidden text-left"
+                className={cn(
+                  "flex min-h-full w-full flex-col justify-end gap-2.5 sm:gap-3",
+                  "px-4 pt-8 pb-14 sm:px-6 sm:pt-9 sm:pb-16",
+                )}
+                aria-live="polite"
+                aria-relevant="additions"
               >
-                <div
-                  ref={stackRef}
-                  className={cn(
-                    "flex min-h-full w-full flex-col justify-end gap-2.5 sm:gap-3",
-                    "px-4 pt-6 pb-16 sm:px-6 sm:pt-7 sm:pb-[4.5rem]",
-                    "transition-opacity duration-300 ease-out",
-                    stackVisible ? "opacity-100" : "opacity-0",
-                  )}
-                  aria-live="polite"
-                  aria-relevant="additions"
-                >
-                  {messages.map((message) => {
-                    const shouldEnter =
-                      pendingEnterIds.has(message.id) &&
-                      !settledIdsRef.current.has(message.id);
+                {messages.map((message) => {
+                  const shouldEnter =
+                    pendingEnterIds.has(message.id) &&
+                    !settledIdsRef.current.has(message.id);
 
-                    return (
+                  return (
+                    <div
+                      key={message.id}
+                      className={cn(
+                        "flex w-full shrink-0",
+                        message.role === "user"
+                          ? "justify-end"
+                          : "justify-start",
+                      )}
+                    >
                       <div
-                        key={message.id}
                         className={cn(
-                          "flex w-full shrink-0 rotate-0",
-                          message.role === "user"
-                            ? "justify-end"
-                            : "justify-start",
+                          "max-w-[80%] text-left",
+                          shouldEnter && "chat-bubble-enter",
                         )}
+                        onAnimationEnd={() => markSettled(message.id)}
                       >
-                        <div
-                          className={cn(
-                            "max-w-[80%] rotate-0 text-left [transform:none]",
-                            shouldEnter && "chat-bubble-enter",
-                          )}
-                          onAnimationEnd={() => markSettled(message.id)}
-                        >
-                          {message.role === "user" ? (
-                            <UserBubble straight>{message.text}</UserBubble>
-                          ) : (
-                            <ElioBubble straight>{message.text}</ElioBubble>
-                          )}
-                        </div>
+                        {message.role === "user" ? (
+                          <UserBubble straight>{message.text}</UserBubble>
+                        ) : (
+                          <ElioBubble straight>{message.text}</ElioBubble>
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
-
-                <div
-                  className={cn(
-                    "pointer-events-none absolute inset-x-0 bottom-0 flex justify-start",
-                    "px-4 pb-4 sm:px-6 sm:pb-5",
-                    "rotate-0 transition-opacity duration-[220ms] ease-out",
-                    showTyping ? "opacity-100" : "opacity-0",
-                  )}
-                  aria-hidden={!showTyping}
-                >
-                  <TypingBubble straight />
-                </div>
+                    </div>
+                  );
+                })}
+                <div ref={bottomRef} className="h-0 w-full shrink-0" />
               </div>
+            </div>
+
+            <div
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-start",
+                "px-4 pb-4 sm:px-6 sm:pb-5",
+                "transition-opacity duration-[220ms] ease-out",
+                showTyping ? "opacity-100" : "opacity-0",
+              )}
+              aria-hidden={!showTyping}
+            >
+              <TypingBubble straight />
             </div>
           </div>
         </div>
