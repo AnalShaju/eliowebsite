@@ -295,8 +295,8 @@ export function Experience() {
               "mt-3 text-[clamp(1rem,1.35vw+0.85rem,1.125rem)] leading-[1.7] text-[var(--text-primary)]/75 sm:mt-4",
             )}
           >
-            You simply keep talking. elio remembers, plans, searches, and helps
-            without changing apps.
+            you simply keep talking. elio remembers, plans, searches, and gets
+            things done — without changing apps.
           </p>
 
           <div className={chatShellClass} aria-label="Chat conversation demo">

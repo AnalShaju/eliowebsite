@@ -28,16 +28,8 @@ const heroGlowClass =
 
 const SCENES = [
   {
-    user: "interview's next tuesday, kinda nervous",
-    elio: "haha you never actually told me, what's the role",
-  },
-  {
-    user: "what did i tell you about tuesday?",
-    elio: "you mentioned you've got an interview that tuesday and you're feeling nervous about it",
-  },
-  {
-    user: "remind me to prep for it sunday evening",
-    elio: "got it, prep for interview sunday, what time works",
+    user: "dentist friday 5pm, remind me the day before",
+    elio: "done — dentist friday 5pm, reminder task set for thursday",
   },
 ] as const;
 
@@ -282,15 +274,16 @@ export function Hero() {
           className={cn(
             displayClass,
             "mx-auto w-full max-w-full text-balance text-center",
-            "sm:max-w-[min(90vw,38rem)]",
-            "lg:max-w-[min(90vw,42rem)]",
-            "text-[clamp(2.375rem,8vw+0.85rem,4.25rem)] leading-[1.08]",
+            "sm:max-w-[min(90vw,40rem)]",
+            "lg:max-w-[min(92vw,44rem)]",
+            "text-[clamp(2.25rem,7.5vw+0.85rem,4rem)] leading-[1.08]",
           )}
         >
           <span className="inline-block max-w-full overflow-hidden">
-            <span className="hero-word inline-block">your personal</span>{" "}
+            <span className="hero-word inline-block">stop juggling</span>{" "}
+            <span className="hero-word inline-block">multiple apps.</span>{" "}
             <span className="hero-word inline-block text-[var(--text-secondary)]">
-              ai companion
+              meet elio.
             </span>
           </span>
         </h1>
@@ -303,8 +296,8 @@ export function Hero() {
             "text-[clamp(0.9375rem,1.5vw+0.8rem,1.0625rem)] leading-relaxed sm:mt-7 sm:px-0",
           )}
         >
-          elio lives in your Telegram. Just talk naturally. Set reminders, search
-          the web, and pick up every conversation right where you left off.
+          one chat that actually does the work — calendar, tasks, docs, drive, github,
+          web search, and more. just talk. nothing to juggle.
         </p>
 
         <div

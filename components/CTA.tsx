@@ -227,7 +227,7 @@ export function CTA() {
         )}
       >
         <h2 ref={headingRef} className={headingClass}>
-          ready to meet elio?
+          still juggling apps?
         </h2>
 
         <p
@@ -237,7 +237,7 @@ export function CTA() {
             "mt-5 max-w-[min(100%,26rem)] text-[clamp(0.9375rem,1.2vw+0.8rem,1rem)] sm:mt-7",
           )}
         >
-          Your personal AI companion is always one conversation away.
+          elio&apos;s one message away, and it&apos;s free to start.
         </p>
 
         <div

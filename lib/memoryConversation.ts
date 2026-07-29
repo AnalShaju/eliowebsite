@@ -9,36 +9,20 @@ export type ConversationMessage = {
 
 const EXCHANGES = [
   {
-    user: "honestly kind of lonely today",
-    ai: "yeah that makes sense, new city and still figuring things out, that stuff hits harder some days | i'm around if you want to talk it out, or not",
+    user: "add dentist friday 5pm",
+    ai: "added to your calendar",
   },
   {
-    user: "okay tell me something interesting",
-    ai: "did you know octopuses have three hearts, and two of them stop beating when they swim | which is honestly why they prefer crawling lol",
+    user: "add buy groceries to my tasks",
+    ai: "added buy groceries to your tasks",
   },
   {
-    user: "is it gonna rain in bangalore this weekend",
-    ai: "checking, chance of rain is only around 9% right now, mostly partly cloudy skies, temps in the mid 20s | looks like a dry weekend so far",
-  },
-  {
-    user: "remind me it's my best friend's birthday tomorrow at 12am",
-    ai: "aww nice, i'll make sure you don't forget | got it, i'll ping you right at midnight so you're the first to say happy birthday 🎉",
+    user: "weather in bangalore",
+    ai: "22.8°C, partly cloudy, feels like 25°C. humidity 83%, wind at 28 km/h. no rain.",
   },
 ] as const;
 
-const TIMES = [
-  "21:15",
-  "21:16",
-  "21:17",
-  "21:42",
-  "21:43",
-  "21:44",
-  "21:45",
-  "21:46",
-  "21:47",
-  "21:48",
-  "21:49",
-] as const;
+const TIMES = ["21:15", "21:16", "21:17", "21:18", "21:19", "21:20"] as const;
 
 function parseAiReplies(ai: string) {
   return ai
