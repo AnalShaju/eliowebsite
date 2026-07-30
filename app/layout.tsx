@@ -16,33 +16,34 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://heyelio.xyz"),
-  title: "elio – Your Personal AI Companion on Telegram",
+  title: "elio — stop juggling multiple apps",
   description:
-    "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
+    "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more. text elio on telegram and it gets things done.",
   alternates: {
     canonical: "https://heyelio.xyz/",
   },
   openGraph: {
-    title: "elio – Your Personal AI Companion",
+    title: "elio — stop juggling multiple apps",
     description:
-      "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
+      "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more.",
     url: "https://heyelio.xyz",
     siteName: "elio",
     type: "website",
     images: [
       {
-        url: "https://heyelio.xyz/og.png",
-        width: 1200,
-        height: 630,
+        url: "/og-share.png",
+        width: 1901,
+        height: 907,
+        alt: "elio — stop juggling multiple apps. meet elio.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "elio – Your Personal AI Companion",
+    title: "elio — stop juggling multiple apps",
     description:
-      "elio is your personal AI companion on Telegram. Set reminders, search the web, and pick up every conversation right where you left off.",
-    images: ["https://heyelio.xyz/og.png"],
+      "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more.",
+    images: ["/og-share.png"],
   },
 };
 
