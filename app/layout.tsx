@@ -15,26 +15,30 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://heyelio.xyz"),
+  // Live site serves on www (apex redirects here) — keep OG URLs on www
+  metadataBase: new URL("https://www.heyelio.xyz"),
   title: "elio — stop juggling multiple apps",
   description:
     "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more. text elio on telegram and it gets things done.",
   alternates: {
-    canonical: "https://heyelio.xyz/",
+    canonical: "https://www.heyelio.xyz/",
   },
   openGraph: {
     title: "elio — stop juggling multiple apps",
     description:
       "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more.",
-    url: "https://heyelio.xyz",
+    url: "https://www.heyelio.xyz",
     siteName: "elio",
     type: "website",
+    locale: "en_US",
     images: [
       {
-        url: "/og-share.png",
+        // New filename so X / Telegram / LinkedIn refetch (old /og.png is cached)
+        url: "/og-v2.png",
         width: 1901,
         height: 907,
         alt: "elio — stop juggling multiple apps. meet elio.",
+        type: "image/png",
       },
     ],
   },
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
     title: "elio — stop juggling multiple apps",
     description:
       "one chat that actually does the work — calendar, tasks, docs, drive, github, web search, and more.",
-    images: ["/og-share.png"],
+    images: ["/og-v2.png"],
   },
 };
 
