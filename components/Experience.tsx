@@ -3,11 +3,17 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useLayoutEffect, useRef, useState } from "react";
-import { ElioBubble, TypingBubble, UserBubble } from "@/components/ChatBubble";
+import {
+  ElioBubble,
+  TypingBubble,
+  UserBubble,
+  VoiceNoteBubble,
+} from "@/components/ChatBubble";
 import { prefersReducedMotion } from "@/lib/animations";
 import {
   CONVERSATION_PLAYBACK_STEPS,
   getFinalConversationMessages,
+  type MessageKind,
   type PlaybackStep,
 } from "@/lib/memoryConversation";
 import {
@@ -36,6 +42,7 @@ type ChatItem = {
   id: string;
   role: "user" | "elio";
   text: string;
+  kind?: MessageKind;
 };
 
 function finalChatItems(): ChatItem[] {
@@ -43,6 +50,7 @@ function finalChatItems(): ChatItem[] {
     id: message.id,
     role: message.role,
     text: message.text,
+    kind: message.kind,
   }));
 }
 
@@ -118,7 +126,12 @@ export function Experience() {
 
     setMessages((current) => [
       ...current,
-      { id, role: step.type, text: step.text },
+      {
+        id,
+        role: step.type,
+        text: step.text,
+        kind: step.type === "user" ? (step.kind ?? "text") : undefined,
+      },
     ]);
 
     if (!prefersReducedMotion()) {
@@ -319,13 +332,17 @@ export function Experience() {
                     >
                       <div
                         className={cn(
-                          "max-w-[80%] text-left",
+                          "max-w-[85%] text-left sm:max-w-[80%]",
                           shouldEnter && "chat-bubble-enter",
                         )}
                         onAnimationEnd={() => markSettled(message.id)}
                       >
                         {message.role === "user" ? (
-                          <UserBubble straight>{message.text}</UserBubble>
+                          message.kind === "voice" ? (
+                            <VoiceNoteBubble label={message.text} />
+                          ) : (
+                            <UserBubble straight>{message.text}</UserBubble>
+                          )
                         ) : (
                           <ElioBubble straight>{message.text}</ElioBubble>
                         )}

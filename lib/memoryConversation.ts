@@ -1,10 +1,13 @@
 export type ChatRole = "user" | "elio";
 
+export type MessageKind = "text" | "voice";
+
 export type ConversationMessage = {
   id: string;
   role: ChatRole;
   text: string;
   time: string;
+  kind?: MessageKind;
 };
 
 const EXCHANGES = [
@@ -18,6 +21,7 @@ const EXCHANGES = [
   },
   {
     user: "weather in bangalore",
+    userKind: "voice" as const,
     ai: "22.8°C, partly cloudy, feels like 25°C. humidity 83%, wind at 28 km/h. no rain.",
   },
 ] as const;
@@ -42,6 +46,7 @@ function buildConversation(): ConversationMessage[] {
       role: "user",
       text: exchange.user,
       time: TIMES[timeIndex++] ?? "21:50",
+      kind: "userKind" in exchange ? exchange.userKind : "text",
     });
 
     for (const part of parseAiReplies(exchange.ai)) {
@@ -60,7 +65,7 @@ function buildConversation(): ConversationMessage[] {
 const MEMORY_CONVERSATION = buildConversation();
 
 export type PlaybackStep =
-  | { type: "user"; text: string }
+  | { type: "user"; text: string; kind?: MessageKind }
   | { type: "typing" }
   | { type: "elio"; text: string };
 
@@ -68,7 +73,11 @@ function buildPlaybackSteps(): PlaybackStep[] {
   const steps: PlaybackStep[] = [];
 
   for (const exchange of EXCHANGES) {
-    steps.push({ type: "user", text: exchange.user });
+    steps.push({
+      type: "user",
+      text: exchange.user,
+      kind: "userKind" in exchange ? exchange.userKind : "text",
+    });
 
     for (const part of parseAiReplies(exchange.ai)) {
       steps.push({ type: "typing" });
