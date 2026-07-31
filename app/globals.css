@@ -118,7 +118,7 @@
   transform: none;
 }
 
-/* Soft top fade for chat viewport — keeps bubbles readable without hard clip */
+/* Soft top fade for chat viewport - keeps bubbles readable without hard clip */
 .chat-fade-viewport {
   -webkit-mask-image: linear-gradient(
     to bottom,

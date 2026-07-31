@@ -62,7 +62,7 @@ function SearchIcon() {
   );
 }
 
-/** Even hex ring — start at top, clockwise */
+/** Even hex ring - start at top, clockwise */
 const APPS: OrbitApp[] = [
   {
     id: "calendar",
@@ -157,7 +157,7 @@ export function AppOrbit() {
               "mt-4 text-[clamp(1rem,1.35vw+0.85rem,1.125rem)] leading-[1.7]",
             )}
           >
-            calendar, tasks, docs, drive, github — elio&apos;s already across all
+            calendar, tasks, docs, drive, github - elio&apos;s already across all
             of them.
           </p>
         </div>

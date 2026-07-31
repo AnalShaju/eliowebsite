@@ -62,7 +62,7 @@ export function TypingBubble({ straight = false }: { straight?: boolean }) {
   );
 }
 
-/** Telegram-style voice note — HTML/CSS only (no image) */
+/** Telegram-style voice note - HTML/CSS only (no image) */
 const VOICE_WAVEFORM = [
   4, 8, 12, 7, 14, 18, 10, 16, 20, 13, 17, 9, 15, 19, 11, 16, 8, 14, 18, 12, 7,
   13, 17, 10, 15, 9, 12, 6, 10, 14, 8, 11, 5, 9, 7, 4,

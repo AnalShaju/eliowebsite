@@ -124,7 +124,7 @@ function TelegramChatBox({ className }: { className?: string }) {
   );
 }
 
-/** Vertical centers of 5 app rows (box + gap) in viewBox 0–100 */
+/** Vertical centers of 5 app rows (box + gap) in viewBox 0-100 */
 const IN_Y = [8.3, 29.2, 50, 70.8, 91.7] as const;
 
 function inflowPath(y: number) {
@@ -133,7 +133,7 @@ function inflowPath(y: number) {
 
 const OUTFLOW_PATH = "M 0 50 L 100 50";
 
-/** Mobile funnel — same idea as desktop, rotated vertical */
+/** Mobile funnel - same idea as desktop, rotated vertical */
 const MOBILE_IN_X = [16, 33, 50, 67, 84] as const;
 
 function mobileInflowPath(x: number) {
@@ -187,7 +187,7 @@ function FlowLane({
   );
 }
 
-/** Mobile: same flow as desktop — apps → elio → telegram */
+/** Mobile: same flow as desktop - apps → elio → telegram */
 function MobileConnectionFlow({ inView }: { inView: boolean }) {
   return (
     <div className="mx-auto mt-10 flex w-full max-w-[20rem] flex-col items-center lg:hidden">
@@ -297,7 +297,7 @@ export function ConnectionDiagram() {
         <MobileConnectionFlow inView={inView} />
 
         {/* Desktop: apps | inflow gap | elio | outflow gap | telegram
-            SVG lives only in the gaps — never over the boxes */}
+            SVG lives only in the gaps - never over the boxes */}
         <div
           className="mx-auto mt-16 hidden max-w-[54rem] lg:grid lg:grid-cols-[14rem_minmax(5.5rem,1fr)_4.5rem_minmax(4rem,0.7fr)_minmax(13rem,16rem)] lg:items-center"
           aria-hidden="true"

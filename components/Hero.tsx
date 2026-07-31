@@ -29,7 +29,7 @@ const heroGlowClass =
 const SCENES = [
   {
     user: "dentist friday 5pm, remind me the day before",
-    elio: "done — dentist friday 5pm, reminder task set for thursday",
+    elio: "done - dentist friday 5pm, reminder task set for thursday",
   },
 ] as const;
 
@@ -296,7 +296,7 @@ export function Hero() {
             "text-[clamp(0.9375rem,1.5vw+0.8rem,1.0625rem)] leading-relaxed sm:mt-7 sm:px-0",
           )}
         >
-          one chat that actually does the work — calendar, tasks, docs, drive, github,
+          one chat that actually does the work - calendar, tasks, docs, drive, github,
           web search, and more. just talk. nothing to juggle.
         </p>
 

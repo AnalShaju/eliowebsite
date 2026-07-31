@@ -1,10 +1,10 @@
 export const TELEGRAM_START_BTN1 = "https://t.me/heyeliobot?start=btn1";
 export const TELEGRAM_START_BTN2 = "https://t.me/heyeliobot?start=btn2";
 
-/** Tally — report a bug (opens in a new tab) */
+/** Tally - report a bug (opens in a new tab) */
 export const TALLY_BUG_REPORT_URL = "https://tally.so/r/ZjXDd5";
 
-/** Tally — feedback (opens in a new tab) */
+/** Tally - feedback (opens in a new tab) */
 export const TALLY_FEEDBACK_URL = "https://tally.so/r/1Az6J1";
 
 export function cn(...classes: (string | false | null | undefined)[]) {

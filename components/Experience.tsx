@@ -31,7 +31,7 @@ const USER_EXCHANGE_PAUSE_MS = 850;
 const POST_MESSAGE_PAUSE_MS = 450;
 const LOOP_PAUSE_MS = 2800;
 
-/** Fixed shell — height never changes, so the CTA below never jumps */
+/** Fixed shell - height never changes, so the CTA below never jumps */
 const chatShellClass = cn(
   "relative mt-8 box-border w-full max-w-[min(100%,27rem)] shrink-0 overflow-hidden",
   "rounded-[2rem] border-2 border-black bg-white text-left sm:mt-10 sm:rounded-[40px] sm:max-w-[31rem]",
@@ -294,7 +294,7 @@ export function Experience() {
             )}
           >
             you simply keep talking. elio remembers, plans, searches, and gets
-            things done — without changing apps.
+            things done - without changing apps.
           </p>
 
           <div className={chatShellClass} aria-label="Chat conversation demo">
