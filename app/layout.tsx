@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.heyelio.xyz"),
   title: "elio - stop juggling multiple apps",
   description:
-    "one chat that actually does the work - calendar, tasks, docs, drive, github, web search, and more. text elio on telegram and it gets things done.",
+    "one chat that actually does the work - calendar, tasks, docs, drive, gmail, github, web search, and more. text elio on telegram and it gets things done.",
   alternates: {
     canonical: "https://www.heyelio.xyz/",
   },
   openGraph: {
     title: "elio - stop juggling multiple apps",
     description:
-      "one chat that actually does the work - calendar, tasks, docs, drive, github, web search, and more.",
+      "one chat that actually does the work - calendar, tasks, docs, drive, gmail, github, web search, and more.",
     url: "https://www.heyelio.xyz",
     siteName: "elio",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "elio - stop juggling multiple apps",
     description:
-      "one chat that actually does the work - calendar, tasks, docs, drive, github, web search, and more.",
+      "one chat that actually does the work - calendar, tasks, docs, drive, gmail, github, web search, and more.",
     images: ["/og-v2.png"],
   },
 };

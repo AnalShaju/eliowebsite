@@ -84,6 +84,11 @@ const APPS: { id: string; label: string; icon: ReactNode }[] = [
     icon: <BrandIcon src="/icons/google-drive.svg" alt="Google Drive" />,
   },
   {
+    id: "gmail",
+    label: "Gmail",
+    icon: <BrandIcon src="/icons/gmail.svg" alt="Gmail" />,
+  },
+  {
     id: "github",
     label: "GitHub",
     icon: <BrandIcon src="/icons/github-mark.png" alt="GitHub" />,
@@ -124,8 +129,8 @@ function TelegramChatBox({ className }: { className?: string }) {
   );
 }
 
-/** Vertical centers of 5 app rows (box + gap) in viewBox 0-100 */
-const IN_Y = [8.3, 29.2, 50, 70.8, 91.7] as const;
+/** Vertical centers of 6 app rows (box + gap) in viewBox 0-100 */
+const IN_Y = [6.9, 24.1, 41.4, 58.6, 75.9, 93.1] as const;
 
 function inflowPath(y: number) {
   return `M 0 ${y} C 48 ${y}, 68 50, 100 50`;
@@ -134,7 +139,7 @@ function inflowPath(y: number) {
 const OUTFLOW_PATH = "M 0 50 L 100 50";
 
 /** Mobile funnel - same idea as desktop, rotated vertical */
-const MOBILE_IN_X = [16, 33, 50, 67, 84] as const;
+const MOBILE_IN_X = [12, 28, 44, 60, 76, 92] as const;
 
 function mobileInflowPath(x: number) {
   return `M ${x} 0 C ${x} 42, 50 58, 50 100`;
@@ -280,7 +285,7 @@ export function ConnectionDiagram() {
               "text-[clamp(1.875rem,3.6vw+0.85rem,2.875rem)] leading-[1.12]",
             )}
           >
-            five apps in. one chat out.
+            six apps in. one chat out.
           </h2>
           <p
             className={cn(
@@ -318,7 +323,7 @@ export function ConnectionDiagram() {
             ))}
           </div>
 
-          <div className="relative h-full min-h-[14rem] self-stretch">
+          <div className="relative h-full min-h-[22rem] self-stretch">
             {inView ? (
               <svg
                 className="absolute inset-0 h-full w-full overflow-visible"

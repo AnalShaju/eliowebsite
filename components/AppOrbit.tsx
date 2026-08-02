@@ -62,7 +62,7 @@ function SearchIcon() {
   );
 }
 
-/** Even hex ring - start at top, clockwise */
+/** Even ring - start at top, clockwise */
 const APPS: OrbitApp[] = [
   {
     id: "calendar",
@@ -93,6 +93,13 @@ const APPS: OrbitApp[] = [
     icon: <BrandIcon src="/icons/google-docs.svg" alt="Google Docs" />,
   },
   {
+    id: "gmail",
+    label: "Gmail",
+    duration: 5.7,
+    delay: 0.3,
+    icon: <BrandIcon src="/icons/gmail.svg" alt="Gmail" />,
+  },
+  {
     id: "search",
     label: "Web search",
     duration: 5.8,
@@ -112,7 +119,7 @@ const APPS: OrbitApp[] = [
 const ORBIT_RADIUS = 38; // % of container
 
 function orbitPosition(index: number, total: number) {
-  // -90° starts at top; equal 60° steps for 6 apps
+  // -90° starts at top; equal steps around the ring
   const angleDeg = -90 + (index * 360) / total;
   const angleRad = (angleDeg * Math.PI) / 180;
   return {
@@ -157,8 +164,8 @@ export function AppOrbit() {
               "mt-4 text-[clamp(1rem,1.35vw+0.85rem,1.125rem)] leading-[1.7]",
             )}
           >
-            calendar, tasks, docs, drive, github - elio&apos;s already across all
-            of them.
+            calendar, tasks, docs, drive, gmail, github - elio&apos;s already
+            across all of them.
           </p>
         </div>
 
